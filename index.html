@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting…</title>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+
+      const to = params.get('to');          // REQUIRED
+      const text = params.get('text');      // OPTIONAL
+
+      if (!to) {
+        document.body.innerText = "Missing required parameter: to";
+        return;
+      }
+
+      // sanitize number: keep digits only
+      const phone = to.replace(/\D/g, '');
+
+      let url = `https://wa.me/${phone}`;
+
+      if (text) {
+        url += `?text=${encodeURIComponent(text)}`;
+      }
+
+      window.location.replace(url);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to WhatsApp…</p>
+</body>
+</html>
